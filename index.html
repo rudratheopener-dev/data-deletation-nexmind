@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Account and Data Deletion page for Nexmind (com.aistudio.nexoraai.kxmrpq) in compliance with Google Play Console requirements." />
+  <title>Delete Account &amp; Data — Nexmind</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3f0;
+      --primary: #4f46e5;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070b14;
+        --surface: #0f172a;
+        --surface-alt: #172038;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #23304d;
+        --primary: #818cf8;
+        --danger: #fb7185;
+        --danger-bg: #2a1019;
+        --danger-border: #6c1f35;
+        --success: #34d399;
+        --success-bg: #07261c;
+        --success-border: #13543d;
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(79, 70, 229, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 55%, #be123c 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 64ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.88rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ol, ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-row input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .status {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .status.err {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-del {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .pill-keep {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .notice {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 26px 20px;
+      }
+      .card {
+        padding: 20px 18px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Google Play Account Deletion</div>
+      <h1>Delete Your Nexmind Account &amp; Data</h1>
+      <p>
+        Use this page to request permanent deletion of your <strong>Nexmind</strong> account and associated cloud-synced data, or to remove individual records directly inside the app — even if you have already uninstalled Nexmind.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>App Name</strong>
+          Nexmind
+        </div>
+        <div class="meta-item">
+          <strong>Package ID</strong>
+          com.aistudio.nexoraai.kxmrpq
+        </div>
+        <div class="meta-item">
+          <strong>Developer / Owner</strong>
+          Hemlata
+        </div>
+        <div class="meta-item">
+          <strong>Last Updated</strong>
+          December 25, 2026
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2><span class="step-badge">1</span> Request Permanent Account &amp; Data Deletion</h2>
+      <p class="muted">
+        Fill out the form below to open a pre-filled deletion request email to our privacy support team (<a href="mailto:rudratheopener@gmail.com">rudratheopener@gmail.com</a>). We verify ownership using the Google email address linked to your Nexmind account.
+      </p>
+
+      <form id="deletionForm" class="form-grid" novalidate>
+        <div>
+          <label for="emailInput">Google Account Email Used in Nexmind *</label>
+          <input
+            type="email"
+            id="emailInput"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div>
+          <label for="scopeSelect">What would you like to delete?</label>
+          <select id="scopeSelect" name="scope">
+            <option value="Full account and all associated cloud data">Delete my entire Nexmind account and all cloud-synced data</option>
+            <option value="Cloud-synced chat and tool history only (keep account)">Delete only my cloud-synced chat &amp; tool history (keep account)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="reasonInput">Optional note or feedback</label>
+          <textarea
+            id="reasonInput"
+            name="reason"
+            placeholder="Optional: let us know if there is anything we should verify or improve."
+          ></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="confirmCheck" required />
+          <span>I confirm that I own the Google account listed above and understand that permanent account and cloud data deletion cannot be undone.</span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-danger">Send Deletion Request Email</button>
+          <button type="button" id="copyBtn" class="btn btn-secondary">Copy Request Text</button>
+        </div>
+
+        <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">2</span> How to Delete Data Directly in the App</h2>
+      <p>If Nexmind is still installed on your Android device, you can immediately delete your records without waiting:</p>
+      <ol>
+        <li><strong>Cloud-Synced History (Google Sign-In):</strong> Open Nexmind &rarr; open the side menu &rarr; <strong>History &amp; Cloud Sync</strong> &rarr; tap the <strong>Cloud Sync</strong> tab &rarr; tap the delete icon on any record you want removed.</li>
+        <li><strong>Device History:</strong> Open <strong>History &amp; Cloud Sync</strong> &rarr; tap the <strong>Device</strong> tab &rarr; tap the clear-all trash icon (or delete individual items).</li>
+        <li><strong>Current Chat &amp; Saved Scripts:</strong> In <strong>AI Chat</strong>, tap the clear conversation icon. In <strong>Roblox Studio Bridge</strong>, tap delete next to any saved Luau script.</li>
+        <li><strong>All Local / Guest Mode Data:</strong> Open Android <em>Settings &rarr; Apps &rarr; Nexmind &rarr; Storage &rarr; Clear Storage</em>, or uninstall the app.</li>
+      </ol>
+      <div class="notice">
+        <strong>Using Guest Mode?</strong> Guest Mode does <em>not</em> create a server-side account or upload history to Cloud Firestore. Clearing app storage or uninstalling Nexmind deletes all Guest Mode data immediately.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">3</span> What Data Is Deleted vs. Retained</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Action on Deletion</th>
+              <th>Timeline / Retention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Account Profile</strong><br /><span class="muted">Google UID, name, email, photo URL, tier &amp; quota metadata in Firestore (<code>users/{uid}</code>)</span></td>
+              <td><span class="pill pill-del">Permanently Deleted</span></td>
+              <td>Completed within <strong>30 days</strong> of verified request</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud-Synced History</strong><br /><span class="muted">Saved chat &amp; tool records in Firestore (<code>users/{uid}/chats</code>)</span></td>
+              <td><span class="pill pill-del">Permanently Deleted</span></td>
+              <td>Immediate if deleted in-app; within <strong>30 days</strong> via email request</td>
+            </tr>
+            <tr>
+              <td><strong>Firebase Authentication Entry</strong><br /><span class="muted">Google sign-in record for Nexmind</span></td>
+              <td><span class="pill pill-del">Permanently Deleted</span></td>
+              <td>Completed within <strong>30 days</strong> of verified request</td>
+            </tr>
+            <tr>
+              <td><strong>Local Device Storage</strong><br /><span class="muted">Preferences, streaks, local history, saved scripts</span></td>
+              <td><span class="pill pill-del">Cleared by User</span></td>
+              <td>Immediately when you clear app storage or uninstall Nexmind</td>
+            </tr>
+            <tr>
+              <td><strong>Legal / Security Audit Records</strong><br /><span class="muted">Minimal deletion confirmation &amp; records strictly required by law or fraud prevention</span></td>
+              <td><span class="pill pill-keep">Temporarily Retained</span></td>
+              <td>Retained only as long as legally required (typically up to 90 days for security logs), then purged</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">4</span> Direct Contact &amp; Related Links</h2>
+      <p>
+        Prefer sending an email manually? Send your request directly to
+        <a href="mailto:rudratheopener@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20Nexmind">rudratheopener@gmail.com</a>
+        with subject <code>Account Deletion Request – Nexmind</code> from your registered Google email address, or reach support at
+        <a href="tel:+919024495492">+91 90244 95492</a>.
+      </p>
+      <p class="muted">
+        Read our full <a href="privacy-policy.html">Privacy Policy</a> for complete details on permissions, third-party services, and data protection.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Nexmind &bull; Developed for Hemlata. Package: <code>com.aistudio.nexoraai.kxmrpq</code>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("deletionForm");
+      var emailInput = document.getElementById("emailInput");
+      var scopeSelect = document.getElementById("scopeSelect");
+      var reasonInput = document.getElementById("reasonInput");
+      var confirmCheck = document.getElementById("confirmCheck");
+      var copyBtn = document.getElementById("copyBtn");
+      var statusMsg = document.getElementById("statusMsg");
+
+      function showStatus(text, isError) {
+        statusMsg.textContent = text;
+        statusMsg.className = isError ? "status err" : "status ok";
+      }
+
+      function buildPayload() {
+        var email = emailInput.value.trim();
+        var scope = scopeSelect.value;
+        var reason = reasonInput.value.trim();
+        var subject = "Account Deletion Request \u2013 Nexmind";
+        var bodyLines = [
+          "Hello Nexmind Privacy Support,",
+          "",
+          "I am requesting permanent deletion for my Nexmind Android app account.",
+          "",
+          "App Name: Nexmind",
+          "Package ID: com.aistudio.nexoraai.kxmrpq",
+          "Account Email: " + email,
+          "Deletion Scope: " + scope
+        ];
+        if (reason) {
+          bodyLines.push("Additional Note: " + reason);
+        }
+        bodyLines.push("");
+        bodyLines.push("I confirm that I own this account and understand permanent deletion cannot be undone.");
+        return {
+          subject: subject,
+          body: bodyLines.join("\n")
+        };
+      }
+
+      function validateForm() {
+        var email = emailInput.value.trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showStatus("Please enter a valid Google account email address.", true);
+          emailInput.focus();
+          return false;
+        }
+        if (!confirmCheck.checked) {
+          showStatus("Please check the confirmation box before submitting your request.", true);
+          confirmCheck.focus();
+          return false;
+        }
+        return true;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!validateForm()) return;
+        var payload = buildPayload();
+        var mailto =
+          "mailto:rudratheopener@gmail.com?subject=" +
+          encodeURIComponent(payload.subject) +
+          "&body=" +
+          encodeURIComponent(payload.body);
+        showStatus("Opening your email app with a pre-filled deletion request. Please tap Send to complete submission.", false);
+        window.location.href = mailto;
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (!validateForm()) return;
+        var payload = buildPayload();
+        var fullText = "To: rudratheopener@gmail.com\nSubject: " + payload.subject + "\n\n" + payload.body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(function () {
+            showStatus("Request text copied! Email it to rudratheopener@gmail.com to complete your request.", false);
+          }).catch(function () {
+            showStatus("Could not copy automatically. Please email rudratheopener@gmail.com with your account email.", true);
+          });
+        } else {
+          showStatus("Please email rudratheopener@gmail.com with subject: Account Deletion Request \u2013 Nexmind.", false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
